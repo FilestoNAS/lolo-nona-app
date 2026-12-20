@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOLO & NONA – op de tablets zetten</title>
+<style>
+body{margin:0;font-family:'Nunito','Segoe UI',sans-serif;background:linear-gradient(160deg,#eaf6ff,#fff3f8);color:#203454}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 22px}
+h1{margin:0 0 4px;font-size:32px}.sub{color:#75839a;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:24px;align-items:start}
+.card{background:#fff;border-radius:24px;padding:22px;box-shadow:0 12px 30px #20345414}
+.qr{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.qr svg,.qr img{width:100%;max-width:300px;height:auto}
+.addr{font-size:22px;font-weight:800;color:#172d52;word-break:break-all}
+.alt{font-size:14px;color:#75839a}
+ol{padding-left:22px;line-height:1.55}li{margin:4px 0}
+h2{font-size:20px;margin:0 0 8px}.steps{display:grid;gap:16px}
+.warn{background:#fff8e6;border:2px solid #f3c76a;border-radius:16px;padding:12px 16px;line-height:1.5}
+.err{color:#c0392b;font-weight:700}
+a.btn{display:inline-block;margin-top:8px;background:#172d52;color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>LOLO & NONA op de tablets zetten</h1>
+<p class="sub">Deze pc deelt de game via het wifi-netwerk. Zet de tablets op <b>hetzelfde wifi-netwerk</b> als deze pc.</p>
+<div class="grid">
+ <div class="card qr"><div id="qr">QR-code laden…</div><div class="addr" id="addr"></div><div class="alt" id="alt"></div>
+  <a class="btn" href="./index.html">Zelf spelen op deze pc</a></div>
+ <div class="steps">
+  <div class="card"><h2>📱 iPad en iPhone</h2><ol>
+   <li>Open de <b>Camera</b> en richt op de QR-code. Tik op de gele link (of typ het adres in <b>Safari</b>).</li>
+   <li>Tik in Safari op het deel-icoon <b>⬆︎</b> en kies <b>Zet op beginscherm</b>.</li>
+   <li>Tik op <b>Voeg toe</b>. LOLO & NONA staat nu als app op het beginscherm.</li></ol></div>
+  <div class="card"><h2>🤖 Android-tablet of -gsm</h2><ol>
+   <li>Scan de QR-code met de camera, of typ het adres in <b>Chrome</b>.</li>
+   <li>Tik op het menu <b>⋮</b> en kies <b>Toevoegen aan startscherm</b>.</li>
+   <li>Tik op <b>Toevoegen</b>.</li></ol></div>
+  <div class="warn">⚠️ <b>Goed om te weten</b><br>
+   • Deze pc moet aan staan en dit zwarte venster moet open blijven terwijl de kinderen spelen.<br>
+   • Vraagt Windows om toegang voor Python? Kies <b>Toestaan</b> (privénetwerk), anders vinden de tablets de game niet.<br>
+   • De voortgang wordt per tablet bewaard bij dit adres. Verandert het adres van de pc (ander netwerk), dan begint de tablet opnieuw. Maak daarom eerst een back-up in de leerkrachtzone.<br>
+   • Zonder deze pc werkt de app op de tablet niet. Voor een app die helemaal zonder pc en zonder internet werkt, is één keer een beveiligd webadres (https) nodig.</div>
+ </div>
+</div></div>
+<script src="js/qrcode.js"></script>
+<script>
+fetch('lan.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ if(!d.ips||!d.ips.length){document.getElementById('qr').innerHTML='<p class="err">Geen wifi-netwerk gevonden. Is deze pc verbonden met wifi of een netwerkkabel?</p>';return}
+ const url=`http://${d.ips[0]}:${d.port}/`;
+ const q=qrcode(0,'M');q.addData(url);q.make();
+ document.getElementById('qr').innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true});
+ document.getElementById('addr').textContent=url;
+ if(d.ips.length>1)document.getElementById('alt').textContent='Werkt het niet? Probeer: '+d.ips.slice(1).map(ip=>`http://${ip}:${d.port}/`).join('  ·  ');
+}).catch(()=>{document.getElementById('qr').innerHTML='<p class="err">Open deze pagina via Start-voor-tablets.bat.</p>'});
+</script>
+</body></html>

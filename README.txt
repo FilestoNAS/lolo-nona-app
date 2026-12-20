@@ -1,5 +1,11 @@
-LOLO & NONA 2.0 – v0.7.7 (pilotversie voor de kleuterklas)
+LOLO & NONA 2.0 – v0.7.8 (pilotversie voor de kleuterklas)
 ==========================================================
+
+NIEUW IN v0.7.8
+- Start-voor-tablets.bat: deze pc deelt de game via wifi met iPads, iPhones en Android-toestellen.
+  Er opent een pagina met een QR-code en de stappen om de app op het beginscherm te zetten.
+  De pc moet aan staan en het venster open blijven terwijl de kinderen spelen.
+  (QR-code: qrcode-generator, MIT-licentie.)
 
 NIEUW IN v0.7.7
 - Bij het vertrek zegt Lolo of Nona willekeurig een zinnetje ("Kom Lolo! We wandelen naar ons spelletje.",
