@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172d52">
+<meta name="description" content="LOLO & NONA – ontdekken, spelen en leren">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LOLO & NONA">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="game.css">
+<title>LOLO & NONA – Ontdekkingswereld</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="LOLO & NONA start">
+      <span class="brand-mark"><span class="brand-star">✦</span><span class="brand-letters">L<span>&</span>N</span></span>
+      <span class="brand-copy"><b>LOLO <i>&</i> NONA</b><small data-i18n="tagline">ONTDEKKEN · SPELEN · LEREN</small></span>
+    </a>
+    <div class="top-actions">
+      <label class="language-wrap"><span class="sr-only" data-i18n="language">Taal</span>
+        <select id="language" aria-label="Language">
+          <option value="nl-BE">Nederlands</option><option value="fr-FR">Français</option><option value="en-US">English</option>
+        </select>
+      </label>
+      <button class="icon-button" id="sound-toggle" aria-label="Geluid aan of uit" title="Geluid">♫</button>
+      <button class="adult-button" id="adult-open"><span class="adult-dot"></span><span data-i18n="adultArea">Ouder / leerkracht</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">JOUW WERELD OM TE ONTDEKKEN</span></div>
+        <h1 data-i18n-html="heroTitle">Klaar voor een<br><em>nieuw avontuur?</em></h1>
+        <p data-i18n="heroText">Ga samen met Lolo en Nona op ontdekking. Elke wereld zit vol kleine uitdagingen, verrassingen en leermomenten.</p>
+        <div class="hero-buttons">
+          <button class="primary-button" id="explore-btn"><span>✦</span><span data-i18n="explore">Ontdek de werelden</span><b>→</b></button>
+          <button class="quiet-button" id="continue-btn"><span class="play-mini">▶</span><span data-i18n="continue">Verder spelen</span></button>
+        </div>
+        <div class="age-picker" id="age-picker" role="radiogroup">
+          <span class="age-label" id="age-label">Hoe oud ben je?</span>
+          <button type="button" class="age-opt" data-level="1" role="radio"><img src="assets/img/chick.webp" alt=""><span><b>2,5 – 4</b><small id="age-y1">jaar</small></span></button>
+          <button type="button" class="age-opt" data-level="2" role="radio"><img src="assets/img/fox.webp" alt=""><span><b>4 – 6</b><small id="age-y2">jaar</small></span></button>
+        </div>
+        <div class="hero-meta"><span class="check-mark">✓</span><span data-i18n="offlineNote">Speel offline · Geen reclame · Jouw voortgang blijft op dit toestel</span></div>
+      </div>
+      <div class="hero-art" aria-label="Lolo en Nona in een magische ontdekkingswereld">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
+        <div class="moon"></div>
+        <div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <img class="lolo-nona-portrait" src="assets/lolo-nona-full.png" alt="Lolo en Nona, het blauwe en roze pluizige duo" fetchpriority="high">
+        <div class="floating-card card-top"><span>✧</span><b data-i18n="littleDiscoveries">Kleine ontdekkingen</b></div>
+        <div class="floating-card card-bottom"><span>★</span><b data-i18n="bigSmiles">Grote glimlachen</b></div>
+        <div class="art-caption"><b>LOLO <span>&</span> NONA</b><small data-i18n="yourAdventure">JOUW AVONTUUR BEGINT HIER</small></div>
+      </div>
+    </section>
+
+    <section class="world-section" id="worlds">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="learningWorlds">LEERWERELDEN</span></div>
+          <h2 data-i18n="chooseWorld">Waar gaan we naartoe?</h2>
+          <p data-i18n="worldSub">Kies een wereld en ontdek wat je al allemaal kan.</p></div>
+        <div class="progress-summary"><div class="progress-ring" id="progress-ring"><span id="progress-percent">0%</span></div><div><b data-i18n="yourJourney">Jouw avontuur</b><small id="progress-caption">0 ontdekkingen</small></div></div>
+      </div>
+      <div class="island-instructions" data-i18n="islandHint">Tik op een plek op het eiland en reis mee naar jouw leerwereld!</div>
+      <div class="island-viewport" id="island-viewport" aria-label="Interactieve kaart van het sprookjeseiland">
+        <div class="island-scene" id="island-scene">
+          <img class="island-art" src="assets/tropical-island.png" alt="Kleurrijk tropisch sprookjeseiland met twaalf leerplekken" draggable="false">
+          <div class="island-hotspots" id="island-hotspots"></div>
+          <div class="discovery-layer" id="discovery-layer"></div>
+        </div>
+        <div class="travel-glow" id="travel-glow" aria-hidden="true">✦</div>
+        <div class="arrival-ui" id="arrival-ui" hidden>
+          <button type="button" class="arrival-back" id="arrival-back"><b>←</b> <span data-i18n="backToIsland">Terug naar het eiland</span></button>
+          <div class="arrival-bubble" role="status" aria-live="polite">
+            <img src="assets/lolo-nona-full.png" alt="">
+            <div><small id="arrival-world"></small><p id="arrival-hint"></p></div>
+            <button type="button" class="arrival-repeat" id="arrival-repeat" aria-label="Herhaal">🔊</button>
+          </div>
+        </div>
+        <button type="button" class="island-close" id="island-close" aria-label="Sluit het eiland">×</button>
+        <div class="island-map-legend"><span>✦</span><span data-i18n="islandLegend">12 plekken om te ontdekken</span></div>
+      </div>
+    </section>
+    <section class="bottom-banner">
+      <div class="banner-star">✦</div><div><b data-i18n="everyStep">Elke stap is een ontdekking.</b><p data-i18n="everyStepText">Probeer, speel en groei op jouw eigen tempo.</p></div><span class="banner-decoration">✧　✦　✧</span>
+    </section>
+  </main>
+  <footer><span>LOLO <b>&</b> NONA</span><span data-i18n="footer">Een veilige plek om spelenderwijs te groeien.</span><span class="local-indicator"><i></i><span data-i18n="savedOnDevice">Lokaal bewaard</span></span></footer>
+</div>
+
+<div class="travel-screen" id="travel-screen" aria-live="polite" aria-hidden="true">
+  <div class="travel-message" id="travel-message">Op avontuur!</div>
+  <div class="travel-stars">✦　✧　✦　✧　✦</div>
+</div>
+<div class="modal-backdrop play-backdrop" id="activity-modal" hidden>
+  <section class="activity-modal play-modal" role="dialog" aria-modal="true" aria-labelledby="activity-title">
+    <header class="play-head">
+      <button class="play-back" id="play-back" type="button" aria-label="Terug">←</button>
+      <span class="activity-icon" id="activity-icon"></span>
+      <div class="play-titles"><small id="world-title">LEERWERELD</small><h2 id="activity-title">Kleuren & vormen</h2></div>
+      <div class="play-meta"><span class="round-dots" id="round-dots"></span><span class="star-count" id="star-count"></span></div>
+      <button class="modal-close" data-close="activity-modal" aria-label="Sluiten">×</button>
+    </header>
+    <!-- Overzicht van de 5 activiteiten in deze wereld -->
+    <div class="world-home" id="world-home">
+      <div class="world-welcome"><img src="assets/lolo-nona-full.png" alt=""><p id="world-welcome-text"></p></div>
+      <div class="activity-tiles" id="activity-tiles"></div>
+    </div>
+    <!-- Spelen -->
+    <div class="play-view" id="play-view" hidden>
+      <div class="guide-line"><span class="guide-avatar"><img src="assets/lolo-nona-full.png" alt=""></span><p id="question"></p><button id="repeat-question" type="button" aria-label="Herhaal de vraag">🔊</button></div>
+      <div class="stage" id="stage"></div>
+    </div>
+    <!-- Einde van een activiteit -->
+    <div class="finish-view" id="finish-view" hidden>
+      <div class="finish-art"><img src="assets/lolo-nona-full.png" alt=""></div>
+      <div class="finish-stars" id="finish-stars"></div>
+      <h3 id="finish-title"></h3>
+      <div class="finish-buttons"><button class="quiet-button big" id="finish-again" type="button">↻ <span></span></button><button class="primary-button" id="finish-next" type="button"><span></span><b>→</b></button></div>
+    </div>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="adult-modal" hidden>
+  <section class="adult-modal" role="dialog" aria-modal="true" aria-labelledby="adult-title">
+    <button class="modal-close" data-close="adult-modal" aria-label="Sluiten">×</button>
+    <div id="adult-gate">
+      <div class="adult-symbol">⌂</div><div class="eyebrow" data-i18n="grownupsOnly">ALLEEN VOOR GROTE MENSEN</div>
+      <h2 id="adult-title" data-i18n="adultTitle">Ouder- en leerkrachtzone</h2>
+      <p data-i18n="adultGateText">Los dit kleine sommetje op om verder te gaan.</p>
+      <div class="gate-question" id="gate-question">3 + 2 = ?</div>
+      <input id="gate-answer" inputmode="numeric" autocomplete="off" aria-label="Antwoord">
+      <button class="primary-button" id="gate-submit"><span data-i18n="enter">Verder</span><b>→</b></button>
+      <p class="gate-error" id="gate-error" aria-live="polite"></p>
+    </div>
+    <div id="adult-dashboard" hidden>
+      <div class="eyebrow" data-i18n="adultSpace">VOLWASSENEN</div><h2 data-i18n="overview">Overzicht</h2>
+      <div class="adult-tabs"><button class="tab active" data-tab="children" data-i18n="children">Kindprofielen</button><button class="tab" data-tab="progress" data-i18n="progress">Voortgang</button><button class="tab" data-tab="settings" data-i18n="settings">Instellingen</button></div>
+      <div id="tab-children" class="tab-panel">
+        <h3 data-i18n="localProfiles">Profielen op dit toestel</h3><div id="profile-list"></div>
+        <div class="add-profile"><input id="profile-name" maxlength="24" data-i18n-placeholder="profilePlaceholder" placeholder="Voornaam of bijnaam"><button id="add-profile" class="small-primary" data-i18n="addChild">+ Kind toevoegen</button></div>
+        <p class="privacy-note" data-i18n="profilePrivacy">Gebruik bij voorkeur een voornaam of bijnaam. Gegevens blijven op dit toestel.</p>
+      </div>
+      <div id="tab-progress" class="tab-panel" hidden><h3 data-i18n="learningProgress">Leerprogressie</h3><div id="progress-report"></div><p class="privacy-note" data-i18n="progressDisclaimer">Dit overzicht is bedoeld als speelhulp en is geen formele ontwikkelingsbeoordeling.</p></div>
+      <div id="tab-settings" class="tab-panel" hidden><h3 data-i18n="adultSettings">Instellingen voor volwassenen</h3>
+        <label class="setting-row"><span data-i18n="activeProfile">Actief profiel</span><select id="active-profile"></select></label>
+        <label class="setting-row"><span data-i18n="spokenGuidance">Gesproken begeleiding</span><input id="voice-setting" type="checkbox" checked></label>
+        <label class="setting-row"><span data-i18n="reducedMotion">Minder beweging</span><input id="motion-setting" type="checkbox"></label>
+        <button class="danger-button" id="reset-progress" data-i18n="reset">Wis voortgang van actief profiel</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="js/vocab.js"></script>
+<script src="js/core.js"></script>
+<script src="assets/voice/index.js"></script>
+<script src="js/activities.js"></script>
+<script src="js/engine.js"></script>
+<script src="content.js"></script>
+<script src="js/routes.js"></script>
+  <script src="app.js"></script>
+<script src="js/teacher.js"></script>
+  <script src="js/island.js"></script>
+  <script src="js/songs.js"></script>
+  <script src="js/decor.js"></script>
+</body></html>
