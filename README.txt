@@ -1,5 +1,10 @@
-LOLO & NONA 2.0 – v0.7.8 (pilotversie voor de kleuterklas)
+LOLO & NONA 2.0 – v0.7.9 (pilotversie voor de kleuterklas)
 ==========================================================
+
+NIEUW IN v0.7.9
+- Duidelijkere uitspraak van 28 woorden (o.a. T-shirt, giraf, gitaar, egel, pizza, aubergine,
+  zebra, tandenborstel, paraplu, potlood, krokodil, kastanje, pinguïn). 64 zinnen opnieuw opgenomen.
+- Geen kader meer rond Lolo & Nona terwijl ze wandelen.
 
 NIEUW IN v0.7.8
 - Start-voor-tablets.bat: deze pc deelt de game via wifi met iPads, iPhones en Android-toestellen.
