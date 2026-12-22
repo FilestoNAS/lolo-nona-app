@@ -1,5 +1,12 @@
-LOLO & NONA 2.0 – v0.8.0 (pilotversie voor de kleuterklas)
+LOLO & NONA 2.0 – v0.8.1 (pilotversie voor de kleuterklas)
 ==========================================================
+
+NIEUW IN v0.8.1 (wachtwoord voor de leerkrachtzone)
+- De ouder- en leerkrachtzone gaat niet meer open met een sommetje, maar met een eigen wachtwoord (minstens 8 tekens).
+  De eerste keer kies je het zelf, per toestel. Te makkelijke wachtwoorden worden geweigerd.
+- Na 5 foute pogingen moet je wachten: eerst 30 seconden, daarna telkens langer (tot 15 minuten).
+- Wachtwoord vergeten? Met de herstelcode die je bij het kiezen krijgt, stel je een nieuw in.
+- Wijzigen kan via Leerkrachtzone > Instellingen. Een back-up bevat het wachtwoord niet.
 
 NIEUW IN v0.8.0 (selfcheck van alle 60 spelletjes)
 - Doolhof: Nona zegt nu het ding dat echt aan het einde staat (aardbei, appel, cadeau of ijsje).

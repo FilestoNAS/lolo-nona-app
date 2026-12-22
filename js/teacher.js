@@ -117,10 +117,12 @@ function panelSettings(el){
  <label class="setting-row"><span>${j('voice')}</span><input type="checkbox" id="set-voice" ${state.voice!==false?'checked':''}></label>
  <label class="setting-row"><span>${j('motion')}</span><input type="checkbox" id="set-motion" ${state.motion?'checked':''}></label>
  <div class="setting-block"><b>${j('voices')}</b><p>${j('voicesHelp')}</p><button class="small-primary" id="set-voices" type="button">⬇ ${j('voices')}</button><span id="voices-status" class="muted"></span></div>
+ ${LN.lock.settingsBlock()}
  <p class="privacy-note">${j('credits')}</p>`;
  $('set-lang').value=LN.lang;$('set-lang').onchange=e=>{setLanguage(e.target.value);render()};
  $('set-voice').onchange=e=>{state.voice=e.target.checked;LN.voiceOn=state.voice;save()};
  $('set-motion').onchange=e=>{state.motion=e.target.checked;document.body.classList.toggle('reduce-motion',state.motion);save()};
+ LN.lock.bindSettings();
  $('set-voices').onclick=async()=>{
   const idx=(window.VOICE_INDEX||{})[LN.lang]||{},files=[...new Set(Object.values(idx))].map(id=>`assets/voice/${LN.lang}/${id}.mp3`),st=$('voices-status');
   let n=0;const total=files.length;$('set-voices').disabled=true;
