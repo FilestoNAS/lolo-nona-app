@@ -1,5 +1,13 @@
-LOLO & NONA 2.0 – v0.7.9 (pilotversie voor de kleuterklas)
+LOLO & NONA 2.0 – v0.8.0 (pilotversie voor de kleuterklas)
 ==========================================================
+
+NIEUW IN v0.8.0 (selfcheck van alle 60 spelletjes)
+- Doolhof: Nona zegt nu het ding dat echt aan het einde staat (aardbei, appel, cadeau of ijsje).
+- Nieuwe, zelf getekende plaatjes: Sinterklaas (was de Kerstman), handdoek (was wc-rol),
+  zebrapad (was een zebra), lijm, kraan en speelblokken. Het glas ziet er niet meer uit als de melk.
+- Vormen-spel: geen twijfelgevallen meer bij de foute keuzes (enkel dieren en dingen zonder duidelijke vorm).
+- Boodschappen: de rode en groene appel staan nooit meer samen.
+- Weer: "Wat heb je nodig bij dit weer?" (een paraplu trek je niet aan).
 
 NIEUW IN v0.7.9
 - Duidelijkere uitspraak van 28 woorden (o.a. T-shirt, giraf, gitaar, egel, pizza, aubergine,
