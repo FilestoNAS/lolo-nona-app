@@ -132,15 +132,7 @@
 <div class="modal-backdrop" id="adult-modal" hidden>
   <section class="adult-modal" role="dialog" aria-modal="true" aria-labelledby="adult-title">
     <button class="modal-close" data-close="adult-modal" aria-label="Sluiten">×</button>
-    <div id="adult-gate">
-      <div class="adult-symbol">⌂</div><div class="eyebrow" data-i18n="grownupsOnly">ALLEEN VOOR GROTE MENSEN</div>
-      <h2 id="adult-title" data-i18n="adultTitle">Ouder- en leerkrachtzone</h2>
-      <p data-i18n="adultGateText">Los dit kleine sommetje op om verder te gaan.</p>
-      <div class="gate-question" id="gate-question">3 + 2 = ?</div>
-      <input id="gate-answer" inputmode="numeric" autocomplete="off" aria-label="Antwoord">
-      <button class="primary-button" id="gate-submit"><span data-i18n="enter">Verder</span><b>→</b></button>
-      <p class="gate-error" id="gate-error" aria-live="polite"></p>
-    </div>
+    <div id="adult-gate"></div>
     <div id="adult-dashboard" hidden>
       <div class="eyebrow" data-i18n="adultSpace">VOLWASSENEN</div><h2 data-i18n="overview">Overzicht</h2>
       <div class="adult-tabs"><button class="tab active" data-tab="children" data-i18n="children">Kindprofielen</button><button class="tab" data-tab="progress" data-i18n="progress">Voortgang</button><button class="tab" data-tab="settings" data-i18n="settings">Instellingen</button></div>
@@ -168,6 +160,7 @@
 <script src="js/routes.js"></script>
   <script src="app.js"></script>
 <script src="js/teacher.js"></script>
+<script src="js/lock.js"></script>
   <script src="js/island.js"></script>
   <script src="js/songs.js"></script>
   <script src="js/decor.js"></script>
